@@ -1,0 +1,47 @@
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+
+const links = [
+  { to: '/about', label: 'Об Enactus' },
+  { to: '/projects', label: 'Проекты' },
+  { to: '/team', label: 'Команда' },
+  { to: '/achievements', label: 'Достижения' },
+  { to: '/partners', label: 'Партнёрам' },
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link to="/" className="brand" onClick={close} aria-label="Enactus — на главную">
+          <span className="brand-mark">E</span>
+          <span className="brand-copy"><strong>Enactus</strong><small>Инженерный колледж</small></span>
+        </Link>
+
+        <button
+          className="menu-toggle"
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+          aria-expanded={open}
+          aria-controls="primary-navigation"
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        <nav id="primary-navigation" className={open ? 'primary-nav is-open' : 'primary-nav'} aria-label="Основная навигация">
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} className="nav-link" onClick={close}>{link.label}</NavLink>
+          ))}
+          <Link className="button button-small button-dark nav-join" to="/join" onClick={close}>
+            Вступить <ArrowUpRight size={16} />
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
