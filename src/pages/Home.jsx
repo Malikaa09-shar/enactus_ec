@@ -17,6 +17,7 @@ export default function Home() {
       <section className="glass-hero">
         <img className="glass-hero-img" src="/hero-team.jpg" alt="Команда Enactus Engineering College с кубками" />
         <div className="glass-hero-shade" />
+        <div className="hero-planet" aria-hidden="true"><span className="planet-ring" /><span className="planet-moon" /></div>
         <div className="container glass-hero-inner">
           <div className="glass-stats">
             {steps.map(({ number, title }) => (
