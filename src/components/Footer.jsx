@@ -13,12 +13,12 @@ export default function Footer() {
           </Link>
           <p>Студенты, которые превращают идеи в проекты для пользы общества.</p>
         </div>
-        <div className="footer-nav">
+        <nav className="footer-nav" aria-label="Навигация в подвале">
           <strong>Разделы</strong>
           <Link to="/about">Об Enactus</Link>
           <Link to="/projects">Проекты</Link>
           <Link to="/team">Команда</Link>
-        </div>
+        </nav>
         <div className="footer-contacts">
           <strong>Контакты</strong>
           <ContactLinks only={['instagram', 'whatsapp', 'telegram', 'email', 'address']} variant="compact" />
