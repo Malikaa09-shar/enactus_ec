@@ -886,3 +886,5 @@ body{background:#f5f6f8!important;background-image:none!important}
 @keyframes moon-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,9px)}}
 @media(max-width:700px){.hero-planet{width:clamp(180px,53vw,250px);right:-7%;top:12%;opacity:.43}.planet-ring{height:35%}}
 @media(prefers-reduced-motion:reduce){.hero-planet,.planet-ring,.planet-moon{animation:none}}
+.youtube-video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(210,158,103,.24);border-radius:18px;background:#090807;box-shadow:0 20px 60px #0007}
+.youtube-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
