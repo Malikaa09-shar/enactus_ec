@@ -1,17 +1,27 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Compass, UsersRound, Wrench } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import Globe from '../components/Globe.jsx';
+import ContactLinks from '../components/ContactLinks.jsx';
+import Stepper from '../components/Stepper.jsx';
+import { hrWhatsapp, teamGroups } from '../data.js';
+
+const joinDepts = teamGroups.filter((g) => g.id === 'pr' || g.id === 'hr');
 
 const emptyForm = { name: '', group: '', phone: '', reason: '' };
 const joiningSteps = [
-  { Icon: Compass, title: 'Расскажи о себе', text: 'Заполни короткую анкету и поделись тем, что тебе интересно.' },
-  { Icon: UsersRound, title: 'Познакомься с командой', text: 'Обсуди идеи, ожидания и возможные роли.' },
-  { Icon: Wrench, title: 'Попробуй себя в проекте', text: 'Выбери направление и начни с небольшой практической задачи.' },
+  { title: 'Оставь заявку', text: 'Расскажи, какая проблема тебя волнует.' },
+  { title: 'Пройди интервью', text: 'Короткая встреча с капитаном команды.' },
+  { title: 'Выбери проект', text: 'Присоединяйся к проекту или предложи свой.' },
 ];
 
 export default function Join() {
+  const [params] = useSearchParams();
+  const [dept, setDept] = useState(() => (joinDepts.some((d) => d.id === params.get('dept')) ? params.get('dept') : ''));
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState('');
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -34,23 +44,43 @@ export default function Join() {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) setSubmitted(true);
+    if (Object.keys(nextErrors).length !== 0) return;
+    // Готовим сообщение для HR и открываем WhatsApp — человеку остаётся нажать «Отправить».
+    const message = [
+      'Здравствуйте! Хочу вступить в команду Enactus EC.',
+      '',
+      `Имя и фамилия: ${form.name.trim()}`,
+      `Группа: ${form.group.trim()}`,
+      `Интересующий отдел: ${joinDepts.find((d) => d.id === dept)?.title || 'пока не знаю'}`,
+      `Телефон: ${form.phone.trim()}`,
+      `Почему хочу присоединиться: ${form.reason.trim()}`,
+    ].join('\n');
+    const url = `https://wa.me/${hrWhatsapp}?text=${encodeURIComponent(message)}`;
+    setWaUrl(url);
+    setSubmitted(true);
+    window.open(url, '_blank', 'noopener');
   }
 
   return (
     <>
-      <section className="page-hero"><div className="container page-hero-inner"><span className="eyebrow">ТВОЙ СЛЕДУЮЩИЙ ШАГ</span><h1>Присоединяйся к Enactus</h1><p>Не нужно приходить с готовой идеей — достаточно интереса к людям, проектам и новым возможностям.</p></div></section>
+      <section className="page-hero page-hero-planet"><Globe className="join-globe" /><div className="container page-hero-inner"><span className="eyebrow">ТВОЙ СЛЕДУЮЩИЙ ШАГ</span><h1>Присоединяйся к Enactus</h1><p>Не нужно приходить с готовой идеей — достаточно интереса к людям, проектам и новым возможностям.</p></div></section>
+      <section className="section stepper-section"><div className="container"><h2 className="stepper-title">Три шага <em>в команду</em></h2><Stepper steps={joiningSteps} /></div></section>
       <section className="section"><div className="container join-layout">
-        <div className="join-info"><span className="eyebrow">ТРИ ШАГА</span><h2>Как попасть в команду</h2><div className="join-steps">{joiningSteps.map(({ Icon, title, text }, index) => <article className="join-step" key={title}><span className="join-step-number">0{index + 1}</span><div><h3><Icon size={18} /> {title}</h3><p>{text}</p></div></article>)}</div></div>
-        {submitted ? <div className="form-card form-success" role="status"><CheckCircle2 size={44} /><span className="eyebrow">ГОТОВО</span><h2>Анкета заполнена</h2><p>Это демо-версия: данные никуда не отправлены и не сохранены. Перед публикацией сайта нужно подключить форму к команде.</p><button className="button button-dark" type="button" onClick={() => { setSubmitted(false); setForm(emptyForm); }}>Заполнить ещё раз</button></div> : <form className="form-card" onSubmit={handleSubmit} noValidate>
+        <div className="join-info"><span className="eyebrow">ШАГ 1</span><h2>Оставь заявку</h2><p className="join-info-text">Заполни анкету — она сразу уйдёт HR-отделу в WhatsApp. После этого мы пригласим тебя на короткую встречу с капитаном команды, а потом ты выберешь проект или предложишь свой.</p></div>
+        {submitted ? <div className="form-card form-success" role="status"><CheckCircle2 size={44} /><span className="eyebrow">ГОТОВО</span><h2>Остался один шаг</h2><p>Мы открыли WhatsApp с готовым сообщением для HR-отдела Enactus EC. Нажми там «Отправить» — и заявка у нас. Если WhatsApp не открылся, нажми кнопку ниже.</p><a className="button button-lime wa-button" href={waUrl} target="_blank" rel="noreferrer">Открыть WhatsApp</a><button className="button button-dark" type="button" onClick={() => { setSubmitted(false); setForm(emptyForm); setWaUrl(''); }}>Заполнить ещё раз</button></div> : <form className="form-card" onSubmit={handleSubmit} noValidate>
           <span className="eyebrow">АНКЕТА УЧАСТНИКА</span><h2>Давай знакомиться</h2>
           <FormField label="Имя и фамилия" name="name" value={form.name} onChange={updateField} error={errors.name} placeholder="Например, Айгерим Асанова" autoComplete="name" />
           <FormField label="Группа" name="group" value={form.group} onChange={updateField} error={errors.group} placeholder="Например, SE-23" />
+          <div className="field"><label htmlFor="dept">В какой отдел хочешь?</label><select id="dept" name="dept" value={dept} onChange={(e) => setDept(e.target.value)}><option value="">Пока не знаю — помогите выбрать</option>{joinDepts.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}</select></div>
           <FormField label="Телефон" name="phone" type="tel" value={form.phone} onChange={updateField} error={errors.phone} placeholder="+996 555 123 456" autoComplete="tel" />
           <FormField label="Почему хочешь присоединиться?" name="reason" value={form.reason} onChange={updateField} error={errors.reason} placeholder="Расскажи, что тебе интересно и чему хочешь научиться" textarea />
-          <p className="form-privacy">Поля проверяются в браузере. Эта анкета пока не передаёт и не сохраняет твои данные.</p>
-          <button className="button button-dark form-submit" type="submit">Продолжить <ArrowRight size={17} /></button>
+          <p className="form-privacy">После нажатия откроется WhatsApp с готовым сообщением для HR-отдела Enactus EC. Заявка уйдёт, когда ты нажмёшь «Отправить» в WhatsApp. Данные нужны только, чтобы с тобой связаться.</p>
+          <button className="button button-dark form-submit" type="submit">Отправить в WhatsApp <ArrowRight size={17} /></button>
         </form>}
+      </div></section>
+      <section className="section contact-section"><div className="container contact-card">
+        <div><span className="eyebrow">ОСТАЛИСЬ ВОПРОСЫ?</span><h2>Напиши нам</h2><p>Ответим на вопросы о команде, проектах и о том, как присоединиться.</p></div>
+        <ContactLinks variant="grid" />
       </div></section>
     </>
   );
