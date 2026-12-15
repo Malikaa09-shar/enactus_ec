@@ -92,6 +92,6 @@ export default function Join() {
 
 function FormField({ label, name, value, onChange, error, placeholder, type = 'text', textarea = false, autoComplete }) {
   const describedBy = error ? `${name}-error` : undefined;
-  const shared = { id: name, name, value, onChange, placeholder, 'aria-invalid': Boolean(error), 'aria-describedby': describedBy, autoComplete };
+  const shared = { id: name, name, value, onChange, placeholder, required: true, 'aria-invalid': Boolean(error), 'aria-describedby': describedBy, autoComplete };
   return <div className="field"><label htmlFor={name}>{label}</label>{textarea ? <textarea {...shared} rows="4" /> : <input {...shared} type={type} inputMode={type === 'tel' ? 'tel' : undefined} />}{error && <p className="field-error" id={`${name}-error`} role="alert">{error}</p>}</div>;
 }
