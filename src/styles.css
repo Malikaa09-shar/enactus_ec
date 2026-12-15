@@ -215,6 +215,7 @@ button { color: inherit; }
 .form-card > .eyebrow { margin-bottom: 7px; }
 .form-card h2 { margin-bottom: 22px; font-size: 28px; }
 .field { margin-bottom: 17px; }
+.field-hint { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; }
 .field label { display: block; margin-bottom: 7px; color: var(--ink-soft); font-size: 13px; font-weight: 700; }
 .field input, .field textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #26291d; border-radius: 11px; outline: none; background: #000000; color: var(--ink); font-size: 14px; transition: border .15s ease, box-shadow .15s ease; }
 .field textarea { resize: vertical; }
