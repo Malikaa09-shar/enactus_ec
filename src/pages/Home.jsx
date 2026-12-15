@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowRight, BarChart3, Lightbulb, Rocket } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import CtaBand from '../components/CtaBand.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { projects } from '../data.js';
@@ -13,33 +14,41 @@ const steps = [
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="hero-kicker"><span className="status-dot" /> Студенческая команда · Инженерный колледж</p>
-            <h1>Меняем мир.<br /><em>Начинаем рядом.</em></h1>
-            <p className="hero-lead">Мы соединяем предпринимательство, командную работу и желание решать проблемы, которые важны людям.</p>
-            <div className="hero-actions">
-              <Link className="button button-dark" to="/join">Стать частью команды <ArrowRight size={17} /></Link>
-              <Link className="button button-quiet" to="/projects">Изучить проекты</Link>
-            </div>
-            <a className="hero-scroll" href="#about"><ArrowDownRight size={17} /> Узнать, как мы работаем</a>
+      <section className="glass-hero">
+        <img className="glass-hero-img" src="/hero-team.jpg" alt="Команда Enactus Engineering College с кубками" />
+        <div className="glass-hero-shade" />
+        <div className="container glass-hero-inner">
+          <div className="glass-stats">
+            {steps.map(({ number, title }) => (
+              <div className="glass-card glass-stat" key={number}><strong>{number}</strong><span>{title}</span></div>
+            ))}
           </div>
-
-          <div className="hero-art" aria-label="Идея превращается в проект и результат">
-            <div className="art-orbit art-orbit-outer" />
-            <div className="art-orbit art-orbit-inner" />
-            <div className="art-sun"><span>Идея</span><strong>→</strong><span>Действие</span></div>
-            <div className="art-card art-card-top"><span className="art-card-index">01 / НАЙТИ</span><strong>Проблема<br />рядом</strong><Lightbulb size={23} /></div>
-            <div className="art-card art-card-bottom"><span className="art-card-index">02 / СОЗДАТЬ</span><strong>Польза<br />для людей</strong><span className="art-card-spark">✳</span></div>
-            <span className="art-caption">Enactus · EC</span>
+          <p className="glass-lead">Студенты Инженерного колледжа, которые превращают идеи в проекты с пользой для людей.</p>
+          <div className="glass-title">
+            <p className="glass-caption">Студенческая команда · Инженерный колледж</p>
+            <h1>Меняем мир.{' '}<br />Начинаем рядом.</h1>
           </div>
+          <Link className="glass-cta" to="/join">Стать частью команды <ArrowRight size={17} /></Link>
+          <div className="glass-bottom">
+            <span>Предпринимательство</span><span>Польза обществу</span><span>Устойчивые решения</span>
+          </div>
+          <a className="glass-scroll" href="#what" aria-label="Что такое Enactus"><ArrowDownRight size={20} /></a>
         </div>
       </section>
 
-      <section className="principles-band" aria-label="Наш подход">
-        <div className="container principles-row">
-          <p>Предпринимательство</p><span>×</span><p>Польза обществу</p><span>×</span><p>Устойчивые решения</p>
+      <section className="section what-section" id="what">
+        <div className="container what-grid">
+          <div className="what-copy">
+            <h2>Что такое <em>Enactus?</em></h2>
+            <p>Enactus — международное студенческое движение, которое объединяет студентов, наставников и бизнес-лидеров вокруг социального предпринимательства.</p>
+            <p>Наша цель — находить реальные проблемы рядом с нами и превращать идеи в проекты, которые приносят пользу людям, обществу и природе.</p>
+            <Link className="text-link" to="/about">Подробнее об Enactus <ArrowRight size={16} /></Link>
+          </div>
+          <div className="what-photo">
+            <span className="what-diamond what-diamond-1" aria-hidden="true" />
+            <span className="what-diamond what-diamond-2" aria-hidden="true" />
+            <img src="/info-session.jpg" alt="Enactus Information Session в Инженерном колледже" />
+          </div>
         </div>
       </section>
 
@@ -61,13 +70,12 @@ export default function Home() {
       <section className="section section-soft">
         <div className="container">
           <div className="section-heading-row">
-            <SectionTitle eyebrow="ИДЕИ ИНИЦИАТИВ" title="С чего может начаться проект" text="Примеры направлений для командной работы. Здесь появятся реальные проекты колледжа." />
+            <SectionTitle eyebrow="НАШИ ПРОЕКТЫ" title="Идеи, которые мы уже развиваем" text="От концепции до первых продаж: проекты команды Enactus EC." />
             <Link className="text-link" to="/projects">Все направления <ArrowRight size={16} /></Link>
           </div>
           <div className="project-grid">
-            {projects.slice(0, 3).map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
+            {projects.slice(0, 4).map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
           </div>
-          <p className="data-note">Карточки — примеры для макета. Команда сможет заменить их своими проектами и подтверждёнными результатами.</p>
         </div>
       </section>
 
@@ -78,6 +86,7 @@ export default function Home() {
           <span className="banner-star" aria-hidden="true">✳</span>
         </div>
       </section>
+      <CtaBand />
     </>
   );
 }
