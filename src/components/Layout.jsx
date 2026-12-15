@@ -29,7 +29,10 @@ function glassRipple(event) {
 export default function Layout() {
   const { pathname } = useLocation();
 
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+  }, [pathname]);
   useEffect(() => {
     const routeTitles = [
       [/^\/$/, 'Enactus EC · Инженерный колледж'],
@@ -53,7 +56,7 @@ export default function Layout() {
       <Cursor />
       <a className="skip-link" href="#main-content">К содержимому</a>
       <Header />
-      <main id="main-content"><Outlet /></main>
+      <main id="main-content" tabIndex="-1"><Outlet /></main>
       <Footer />
     </>
   );
