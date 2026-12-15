@@ -4,7 +4,7 @@ export default function MemberCard({ member }) {
   return (
     <article className={`team-card team-card-photo${member.photo ? '' : ' team-card-compact'}`}>
       {member.photo ? (
-        <div className="team-photo"><img src={member.photo} alt={member.name} loading="lazy" /></div>
+          <div className="team-photo"><img src={member.photo} alt={member.name} loading="lazy" decoding="async" /></div>
       ) : (
         <div className="team-initial" aria-hidden="true">{member.name.slice(0, 1)}</div>
       )}
