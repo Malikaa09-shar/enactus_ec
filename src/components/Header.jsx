@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle.jsx';
 
 const links = [
   { to: '/about', label: 'Об Enactus' },
@@ -18,9 +19,11 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link to="/" className="brand" onClick={close} aria-label="Enactus — на главную">
-          <span className="brand-mark">EC</span>
+          <img className="brand-avatar" src="/logo.png" alt="Enactus Engineering College" />
           <span className="brand-copy"><strong>ENACTUS EC</strong><small>Инженерный колледж</small></span>
         </Link>
+
+        <ThemeToggle />
 
         <button
           className="menu-toggle"

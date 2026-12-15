@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import ContactLinks from './ContactLinks.jsx';
 
 export default function Footer() {
   return (
@@ -7,7 +8,7 @@ export default function Footer() {
       <div className="container footer-main">
         <div className="footer-brand-block">
           <Link to="/" className="brand brand-footer">
-            <span className="brand-mark">EC</span>
+            <img className="brand-avatar" src="/logo.png" alt="Enactus Engineering College" />
             <span className="brand-copy"><strong>ENACTUS EC</strong><small>Инженерный колледж</small></span>
           </Link>
           <p>Студенты, которые превращают идеи в проекты для пользы общества.</p>
@@ -17,6 +18,10 @@ export default function Footer() {
           <Link to="/about">Об Enactus</Link>
           <Link to="/projects">Проекты</Link>
           <Link to="/team">Команда</Link>
+        </div>
+        <div className="footer-contacts">
+          <strong>Контакты</strong>
+          <ContactLinks only={['instagram', 'whatsapp', 'telegram', 'email', 'address']} variant="compact" />
         </div>
         <div className="footer-cta">
           <strong>Есть идея?</strong>
