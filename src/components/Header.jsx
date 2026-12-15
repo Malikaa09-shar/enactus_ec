@@ -1,63 +1,59 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle.jsx';
 
-const links = [
-  { to: '/about', label: 'Об Enactus' },
-  { to: '/projects', label: 'Проекты' },
-  { to: '/team', label: 'Команда' },
-  { to: '/achievements', label: 'Достижения' },
-  { to: '/partners', label: 'Партнёрам' },
+export const NAV = [
+  { id: 'about', label: 'Об Enactus' },
+  { id: 'projects', label: 'Проекты' },
+  { id: 'team', label: 'Команда' },
+  { id: 'achievements', label: 'Достижения' },
+  { id: 'partners', label: 'Партнёрам' },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const menuToggle = useRef(null);
-  const close = () => setOpen(false);
+  const [active, setActive] = useState('');
+
+  // подсветка пункта меню того раздела, который сейчас на экране
+  useEffect(() => {
+    const sections = [...NAV, { id: 'join' }].map((n) => document.getElementById(n.id)).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') {
-        close();
-        menuToggle.current?.focus();
-      }
-    };
-    document.addEventListener('keydown', closeOnEscape);
-    return () => document.removeEventListener('keydown', closeOnEscape);
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const close = () => setOpen(false);
+
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <Link to="/" className="brand" onClick={close} aria-label="Enactus — на главную">
-          <img className="brand-avatar" src="/logo.png" alt="Enactus Engineering College" />
-          <span className="brand-copy"><strong>ENACTUS EC</strong><small>Инженерный колледж</small></span>
-        </Link>
+    <header className="header">
+      <div className="wrap header-row">
+        <a href="#top" className="brand" onClick={close} aria-label="Enactus EC — в начало">
+          <img src="/logo.png" alt="" width="36" height="36" />
+          <span><strong>Enactus EC</strong><small>Инженерный колледж</small></span>
+        </a>
 
-        <ThemeToggle />
-
-        <button
-          ref={menuToggle}
-          className="menu-toggle"
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
-          aria-expanded={open}
-          aria-controls="primary-navigation"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-
-        <nav id="primary-navigation" className={open ? 'primary-nav is-open' : 'primary-nav'} aria-label="Основная навигация">
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to} className="nav-link" onClick={close}>{link.label}</NavLink>
+        <nav id="nav" className={open ? 'nav is-open' : 'nav'} aria-label="Разделы сайта">
+          {NAV.map((n) => (
+            <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'nav-link is-active' : 'nav-link'} aria-current={active === n.id ? 'true' : undefined} onClick={close}>{n.label}</a>
           ))}
-          <Link className="button button-small button-dark nav-join" to="/join" onClick={close}>
-            Вступить <ArrowUpRight size={16} />
-          </Link>
+          <a href="#join" className="btn btn-primary btn-sm nav-join" onClick={close}>Вступить</a>
         </nav>
+
+        <div className="header-tools">
+          <ThemeToggle />
+          <button className="menu-btn" type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="nav" aria-label={open ? 'Закрыть меню' : 'Открыть меню'}>
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
     </header>
   );

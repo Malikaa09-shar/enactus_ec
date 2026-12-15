@@ -1,0 +1,11 @@
+// Настройки для Cloudflare (Workers со статическими файлами).
+// Деплой: npm run build && npx wrangler deploy
+{
+  "name": "enactus-ec",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // старые адреса (/projects, /team/hr …) отдают index.html, дальше сайт сам листает к разделу
+    "not_found_handling": "single-page-application"
+  }
+}

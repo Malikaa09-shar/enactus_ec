@@ -16,6 +16,9 @@ export const sdgGoals = {
 export const projects = [
   {
     id: 'easygo',
+    instagram: 'https://www.instagram.com/1easygo/',
+    coordinator: 'Калысбеков Айдин',
+    members: ['Сидиков Оятилло'],
     color: { tint: '#1d2437', accent: '#fcc431' },
     title: 'EasyGo!',
     category: 'Транспорт',
@@ -32,6 +35,9 @@ export const projects = [
   },
   {
     id: 'ecobrew',
+    instagram: 'https://www.instagram.com/eco_brew.ec/',
+    coordinator: 'Шайдуллаева Амина',
+    members: ['Сакмаматов Ашыр', 'Алакунова Малика', 'Каныбекова Айелина'],
     color: { tint: '#1d2437', accent: '#fcc431' },
     title: 'EcoBrew',
     category: 'Экология',
@@ -49,6 +55,9 @@ export const projects = [
   },
   {
     id: 'keepo',
+    instagram: 'https://www.instagram.com/keepo_kg/',
+    coordinator: 'Талантбеков Абубакр',
+    members: ['Алакунова Малика', 'Сагындыкова Асема', 'Шайыкова Ажар', 'Ниязалиева Айтолдуажар', 'Касымбеков Исламбек'],
     color: { tint: '#1d2437', accent: '#fcc431' },
     title: 'Keepo',
     category: 'Безопасность',
@@ -66,6 +75,9 @@ export const projects = [
   },
   {
     id: 'saqta',
+    instagram: 'https://www.instagram.com/kg_sakta/',
+    coordinator: null,
+    members: ['Шайдуллаева Амина', 'Музуратбекова Сырга', 'Асылбеков Аскар', 'Пыльцев Иван'],
     color: { tint: '#1d2437', accent: '#fcc431' },
     title: 'Saqta',
     category: 'Экология',
@@ -296,7 +308,7 @@ export const achievements = [
 export const hrWhatsapp = '996701395050';
 
 export const contacts = {
-  instagram: { label: '@engineering.college.la', url: 'https://instagram.com/engineering.college.la' },
+  instagram: { label: '@enactus_ec', url: 'https://www.instagram.com/enactus_ec' },
   whatsapp: { label: '+996 226 142 222', url: 'https://wa.me/996226142222' },
   telegram: { label: 'Telegram', url: 'https://t.me/+996226142222' },
   phone: { label: '+996 226 142 222', url: 'tel:+996226142222' },
