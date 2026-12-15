@@ -44,7 +44,11 @@ export default function Join() {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length !== 0) return;
+    const firstInvalid = Object.keys(nextErrors)[0];
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
     // Готовим сообщение для HR и открываем WhatsApp — человеку остаётся нажать «Отправить».
     const message = [
       'Здравствуйте! Хочу вступить в команду Enactus EC.',
