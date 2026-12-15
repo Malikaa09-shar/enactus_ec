@@ -30,7 +30,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Enactus · Инженерный колледж</span>
+        <span>© {new Date().getFullYear()} Enactus EC · Инженерный колледж</span>
         <span>Сделано студенческой командой</span>
       </div>
     </footer>
