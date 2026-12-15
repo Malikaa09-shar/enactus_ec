@@ -55,7 +55,7 @@ export default function Department() {
 
       <section className="section"><div className="container">
         <div className="section-title"><span className="eyebrow">КТО В ОТДЕЛЕ</span><h2>Люди отдела</h2></div>
-        <div className="team-grid team-grid-photo">{members.map((m) => <MemberCard member={m} key={m.id} />)}</div>
+        {members.length ? <div className="team-grid team-grid-photo">{members.map((m) => <MemberCard member={m} key={m.id} />)}</div> : <div className="empty-state team-empty"><h2>Состав отдела скоро появится</h2><p>Команда добавит имена и роли участников, когда информация будет готова.</p></div>}
       </div></section>
 
       <section className="section"><div className="container">
@@ -63,8 +63,8 @@ export default function Department() {
           <div className="join-banner join-banner-compact"><div><span className="eyebrow">ХОЧЕШЬ К НАМ?</span><h2>Присоединяйся к отделу «{dept.title}»</h2><p>Заполни короткую анкету — она сразу уйдёт HR-отделу.</p></div><Link className="button button-lime" to={`/join?dept=${dept.id}`}>Хочу в этот отдел <ArrowRight size={17} /></Link></div>
         )}
         <nav className="dept-pager" aria-label="Другие отделы">
-          <Link to={`/team/${prev.id}`}><ArrowLeft size={16} /><span><small>Предыдущий отдел</small>{prev.title}</span></Link>
-          <Link to={`/team/${next.id}`}><span><small>Следующий отдел</small>{next.title}</span><ArrowRight size={16} /></Link>
+          <Link to={`/team/${prev.id}`} aria-label={`Предыдущий отдел: ${prev.title}`}><ArrowLeft size={16} /><span><small>Предыдущий отдел</small>{prev.title}</span></Link>
+          <Link to={`/team/${next.id}`} aria-label={`Следующий отдел: ${next.title}`}><span><small>Следующий отдел</small>{next.title}</span><ArrowRight size={16} /></Link>
         </nav>
       </div></section>
     </>
