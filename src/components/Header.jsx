@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle.jsx';
@@ -13,11 +13,17 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const menuToggle = useRef(null);
   const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return undefined;
-    const closeOnEscape = (event) => { if (event.key === 'Escape') close(); };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        close();
+        menuToggle.current?.focus();
+      }
+    };
     document.addEventListener('keydown', closeOnEscape);
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, [open]);
@@ -33,6 +39,7 @@ export default function Header() {
         <ThemeToggle />
 
         <button
+          ref={menuToggle}
           className="menu-toggle"
           type="button"
           onClick={() => setOpen((value) => !value)}
