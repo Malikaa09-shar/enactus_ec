@@ -15,7 +15,7 @@ export default function Team() {
 
       <section className="section team-photo-section"><div className="container">
         <figure className="team-hero-photo">
-          <img src="/info-session.jpg" alt="Команда Enactus Engineering College на Information Session с кубками" />
+          <img src="/info-session.jpg" alt="Команда Enactus Engineering College на Information Session с кубками" fetchPriority="high" decoding="async" />
           <figcaption><span className="eyebrow">BE PART OF SOMETHING BIGGER</span><strong>Команда Enactus EC на Information Session</strong><p>Студенты Инженерного колледжа, наставники и наши кубки. Каждый новый участник делает команду сильнее.</p><Link className="button button-lime" to="/join">Вступить в команду <ArrowRight size={17} /></Link></figcaption>
         </figure>
       </div></section>
