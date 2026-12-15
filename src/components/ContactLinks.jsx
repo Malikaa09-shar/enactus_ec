@@ -25,10 +25,10 @@ export default function ContactLinks({ only, variant = 'list' }) {
     <ul className={`contact-links contact-links-${variant}`}>
       {list.map(([key, Icon, title]) => {
         const c = contacts[key];
-        const external = !c.url.startsWith('tel:') && !c.url.startsWith('mailto:');
+        const external = /^https?:/i.test(c.url);
         return (
           <li key={key}>
-            <a href={c.url} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} aria-label={`${title}: ${c.label}`}>
+            <a href={c.url} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} aria-label={`${title}: ${c.label}`}>
               <span className="contact-icon"><Icon size={17} /></span>
               <span className="contact-text"><small>{title}</small>{c.label}</span>
             </a>
