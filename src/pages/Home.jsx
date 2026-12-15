@@ -14,7 +14,17 @@ const steps = [
 export default function Home() {
   return (
     <>
-      <section className="glass-hero">
+      <section className="glass-hero" onPointerMove={(event) => {
+        if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        event.currentTarget.style.setProperty('--planet-x', `${x * 20}px`);
+        event.currentTarget.style.setProperty('--planet-y', `${y * 14}px`);
+      }} onPointerLeave={(event) => {
+        event.currentTarget.style.setProperty('--planet-x', '0px');
+        event.currentTarget.style.setProperty('--planet-y', '0px');
+      }}>
         <img className="glass-hero-img" src="/hero-team.jpg" alt="Команда Enactus Engineering College с кубками" />
         <div className="glass-hero-shade" />
         <div className="hero-planet" aria-hidden="true"><span className="planet-ring" /><span className="planet-moon" /></div>
