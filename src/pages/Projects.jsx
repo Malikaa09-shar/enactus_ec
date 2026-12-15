@@ -21,9 +21,9 @@ export default function Projects() {
           <div className="filter-list" aria-label="Фильтр проектов">
             {['Все', ...categories].map((category) => <button key={category} type="button" className={selected === category ? 'filter-button is-active' : 'filter-button'} onClick={() => setSelected(category)} aria-pressed={selected === category}>{category}</button>)}
           </div>
-          <label className="search-box"><Search size={17} /><span className="sr-only">Поиск по проектам</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Найти проект" /></label>
+          <label className="search-box"><Search size={17} /><span className="sr-only">Поиск по проектам</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Найти проект" /></label>
         </div>
-        <p className="results-count">Показано: {filtered.length}</p>
+        <p className="results-count" role="status" aria-live="polite" aria-atomic="true">Показано проектов: {filtered.length}</p>
         {filtered.length ? <div className="project-grid">{filtered.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</div> : <div className="empty-state"><h2>Ничего не нашлось</h2><p>Попробуй изменить запрос или выбрать другое направление.</p><button className="text-link-button" type="button" onClick={() => { setSelected('Все'); setQuery(''); }}>Сбросить фильтры</button></div>}
       </div></section>
       <CtaBand />
