@@ -31,6 +31,18 @@ export default function Layout() {
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [pathname]);
   useEffect(() => {
+    const routeTitles = [
+      [/^\/$/, 'Enactus EC · Инженерный колледж'],
+      [/^\/about/, 'Об Enactus · Enactus EC'],
+      [/^\/projects/, 'Проекты · Enactus EC'],
+      [/^\/team/, 'Команда · Enactus EC'],
+      [/^\/achievements/, 'Достижения · Enactus EC'],
+      [/^\/partners/, 'Партнёрам · Enactus EC'],
+      [/^\/join/, 'Вступить в команду · Enactus EC'],
+    ];
+    document.title = routeTitles.find(([pattern]) => pattern.test(pathname))?.[1] || 'Страница не найдена · Enactus EC';
+  }, [pathname]);
+  useEffect(() => {
     document.addEventListener('pointerdown', glassRipple);
     return () => document.removeEventListener('pointerdown', glassRipple);
   }, []);
